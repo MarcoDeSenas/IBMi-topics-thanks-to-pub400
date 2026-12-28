@@ -8,14 +8,25 @@ Download site: [Download Visual Studio Code](https://code.visualstudio.com/Downl
 
 All the settings below are related to Code4i, that you get installed through the extension management procedures.
 
-![Code4i login settings](Assets/VSCode_login_settings.png)
+![Code4i login settings (base)](Assets/VSCode_login_settings_base.png)
 
-- Login settings
+- Login settings base
   - Host or IP Address: pub400.com
   - Port (SSH): 2222
   - Username: my_userprofile_on_PUB400
-  - Password: not used
+
+![Code4i login settings (ssh)](Assets/VSCode_login_settings_ssh.png)
+
+- Login settings ssh
+  - Password: my password
+  - Enable Multi-Factor Authentication: not used until PUB400 supports it
   - Private key: the full path to openssh key file
+  - Key Passphrase: not used (might be intersting in case of high requirements regarding ssh security)
+  - Use SSH Agent: not used
+
+![Code4i login settings (final)](Assets/VSCode_login_settings_final.png)
+
+- Login settings final
   - connection timeout: 20000 (sometimes, it might be needed to set a higher value here such as 30000 or more)
   - Turn on SSH debut output: unselected (might be selected to debug ssh errors, such as invalid private/public keys pair)
 
@@ -23,27 +34,52 @@ All the settings below are related to Code4i, that you get installed through the
 
 Note: Code4i stands that it supports ppk files for ssh authentication but, for some reasons, ppk files created with my putty installation do not work while openssh files do the job.
 
-![Code4i connection settings features](Assets/VSCode_connection_settings_features.png)
+![Code4i connection settings Mapepire (general)](Assets/VSCode_connection_settings_mapepire_general.png)
 
-- Connection settings/Features
+- Connection settings/Mapepire general
+  - Use secure SSL connection: selected
+  - SQL Job Naming: SQL
+  - Extended description: selected
+  - Keep actions spooled files: not selected
+
+![Code4i connection settings Mapepire (client)](Assets/VSCode_connection_settings_mapepire_client.png)
+
+- Connection settings/Mapepire client
+  - SSH client (single mode): default
+  - WebSocket client
+    - Connect to remote Mapepire Server: selected; which means that Mapepire **single mode client** is not used and that the user profile **password is required** at connection time
+    - Allow all certificates: selected
+    - Remore Mapepire Server port: 8076
+
+![Code4i connection settings features first](Assets/VSCode_connection_settings_features_first.png)
+
+- Connection settings/Features first
   - Read only mode: not selected
+  - Automatic update folder security: always
   - Quick Connect: selected
   - Show description of libraries in User Library List view: not selected
   - Show hidden files and directories in IFS browser: selected
   - Sort IFS shortcuts automatically: selected
   - Support EBCDIC streamfiles: selected
-  - Auto Save for Actions: selected
-  - Errors to ignore: RNF7031 (The name or indicator is not referenced.), RNF7089 (RPG provides Separate-Indicator area for file), RNF3776 (External program on prototype for main procedure is not the same as program being created)
 
-![Code4i connection settings source](Assets/VSCode_connection_settings_source.png)
+![Code4i connection settings features second](Assets/VSCode_connection_settings_features_second.png)
+
+- Connection settings/Features
+  - Auto Save for Actions: selected
+  - Errors to ignore: RNF7031 (The name or indicator is not referenced.), RNF7089 (RPG provides Separate-Indicator area for file), RNF3776 (External program on prototype for main procedure is not the same as program being created), CPD0791 (No labels used in program)
+  - Status bar color: not used
+
+![Code4i connection settings source code](Assets/VSCode_connection_settings_source.png)
 
 - Connection Settings/Source Code
-  - Source ASP: *SYSBAS
   - Source File CCSID: *FILE
+  - Automatic Conversion for non-UTF compatible CCSIDs: selected
+  - Source CCSID: 37
+  - Target CCSID: 1147
   - Enable Source Dates: not selected
   - Source Dates in Gutter: not selected
   - Default Deployment Method: Compare
-  - Protected paths: QGPL, QSYSINC, QSYS, /QIBM
+  - Protected paths: QUSRSYS, QGPL, QSYSINC, QSYS, /QIBM
 
 ![Code4i connection settings terminals](Assets/VSCode_connection_settings_terminals.png)
 
@@ -61,7 +97,7 @@ Note: I don't really use 5250 emulation within Code4i, as I prefer the one provi
   - Update production files: not selected (note: our libraries are PROD ones)
   - Debug trace: not selected
   - Debug securely: not selected
-  - Local certificate: at writing time, debugging is not properly set on PUB400
+  - Local certificate: client certificate has been imported with "Dowloand client certificate" button
 
 ![Code4i connection settings temporary data](Assets/VSCode_connection_settings_temporary_data.png)
 
@@ -70,9 +106,9 @@ Note: I don't really use 5250 emulation within Code4i, as I prefer the one provi
   - Temporary IFS directory: /home/my_userprofile_on_PUB400/tmp
   - Clear temporary data automatically: selected
 
-![Code4i connection settings components](Assets/VSCode_connection_settings_components.png)
+![Code4i connection settings extension auth](Assets/VSCode_connection_settings_extension_auth.png)
 
-There is nothing to set it, as it shows a report of required and optional components installation status.
+There is nothing to set it, as it shows a report of extensions allowed to use the password which is recorded.
 
 ## github repository synchronization tools
 
